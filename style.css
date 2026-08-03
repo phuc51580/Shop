@@ -8,7 +8,7 @@
 body{
     background:#0b1220;
     color:#fff;
-    padding-bottom:80px;
+    padding-bottom:90px;
 }
 
 header{
@@ -19,29 +19,46 @@ header{
 }
 
 header h1{
+    font-size:40px;
     color:#22d3ee;
-    margin-bottom:5px;
+    margin-bottom:8px;
+}
+
+header p{
+    color:#fff;
+    font-size:18px;
 }
 
 main{
     padding:15px;
 }
 
+h2{
+    margin:20px 0 15px;
+    font-size:32px;
+}
+
 .category{
     display:flex;
     gap:10px;
     overflow-x:auto;
-    margin:15px 0 20px;
+    margin-bottom:20px;
 }
 
 .category button{
     background:#182538;
     color:#fff;
     border:1px solid #22d3ee;
-    border-radius:12px;
+    border-radius:10px;
     padding:10px 16px;
     white-space:nowrap;
     cursor:pointer;
+    transition:.3s;
+}
+
+.category button:hover{
+    background:#22d3ee;
+    color:#000;
 }
 
 .product{
@@ -49,42 +66,53 @@ main{
     border:1px solid #2d425c;
     border-radius:15px;
     padding:15px;
-    margin-bottom:15px;
+    margin-bottom:20px;
+}
+
+.product img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:12px;
 }
 
 .product h3{
+    font-size:28px;
     margin-bottom:10px;
 }
 
 .product p{
-    color:#22d3ee;
+    color:#9ddcff;
+    font-size:22px;
     margin-bottom:15px;
-    font-size:20px;
-    font-weight:bold;
 }
 
 .product button{
     width:100%;
+    padding:14px;
     border:none;
     border-radius:10px;
-    padding:12px;
     background:#22d3ee;
     color:#000;
-    font-size:16px;
+    font-size:20px;
     font-weight:bold;
     cursor:pointer;
+    transition:.3s;
+}
+
+.product button:hover{
+    background:#0ea5c6;
 }
 
 nav{
     position:fixed;
-    left:0;
-    right:0;
     bottom:0;
+    left:0;
+    width:100%;
+    background:#121c2f;
     display:flex;
     justify-content:space-around;
     align-items:center;
-    background:#121c2f;
-    padding:12px 0;
+    padding:12px 5px;
     border-top:2px solid #22d3ee;
 }
 
@@ -92,6 +120,36 @@ nav button{
     background:none;
     border:none;
     color:#fff;
-    font-size:15px;
+    font-size:16px;
     cursor:pointer;
+}
+
+nav button:hover{
+    color:#22d3ee;
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:30px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    .product h3{
+        font-size:22px;
+    }
+
+    .product p{
+        font-size:18px;
+    }
+
+    .product button{
+        font-size:18px;
+    }
+
+    nav button{
+        font-size:14px;
+    }
 }
