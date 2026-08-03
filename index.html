@@ -1,21 +1,713 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <title>Shop Acc FF</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SHOP TKHOA · MTP</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #0b0e14;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    .phone-frame {
+      max-width: 420px;
+      width: 100%;
+      background: #121821;
+      border-radius: 32px;
+      padding: 20px 16px 80px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      position: relative;
+      border: 1px solid #2a3344;
+    }
+
+    /* header */
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .shop-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f0b34b, #f7d875);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .user-badge {
+      background: #1f2a3a;
+      padding: 6px 12px;
+      border-radius: 30px;
+      color: #b9c8e0;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #31415a;
+    }
+
+    .user-badge i {
+      color: #f7d875;
+      font-size: 14px;
+    }
+
+    .mtp-id {
+      color: #8899bb;
+      font-size: 13px;
+      background: #1a2332;
+      padding: 8px 14px;
+      border-radius: 40px;
+      display: inline-block;
+      margin-bottom: 18px;
+      border: 1px solid #2a3a52;
+      letter-spacing: 0.3px;
+    }
+
+    .mtp-id i {
+      margin-right: 6px;
+      color: #f7b731;
+    }
+
+    /* card */
+    .card {
+      background: #1c2638;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      border: 1px solid #2f3b52;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #eef3fc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title i {
+      color: #f7b731;
+      width: 22px;
+      text-align: center;
+    }
+
+    .input-group {
+      display: flex;
+      background: #0f1624;
+      border-radius: 40px;
+      border: 1px solid #2f405e;
+      overflow: hidden;
+      margin: 10px 0 12px;
+    }
+
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 12px 16px;
+      color: #dce6f5;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input-group input::placeholder {
+      color: #5b6e8c;
+      font-weight: 400;
+    }
+
+    .input-group button {
+      background: #f7b731;
+      border: none;
+      padding: 0 22px;
+      font-weight: 600;
+      color: #0b0e14;
+      font-size: 14px;
+      cursor: default;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-gold {
+      background: #f7b731;
+      border: none;
+      border-radius: 40px;
+      padding: 12px 18px;
+      font-weight: 700;
+      color: #0b0e14;
+      width: 100%;
+      font-size: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      cursor: default;
+      margin: 10px 0 4px;
+      transition: 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-gold i {
+      font-size: 18px;
+    }
+
+    .history-item {
+      background: #111b2b;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      border-left: 3px solid #f7b731;
+    }
+
+    .history-item .amount {
+      font-weight: 700;
+      color: #f7d875;
+      font-size: 16px;
+    }
+
+    .history-item .code {
+      color: #8ea0c0;
+      font-size: 13px;
+      font-family: monospace;
+    }
+
+    .history-item .date {
+      color: #5e7296;
+      font-size: 12px;
+    }
+
+    .grid-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 10px;
+    }
+
+    .stat-box {
+      background: #111b2b;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      border: 1px solid #2a3a52;
+    }
+
+    .stat-box .num {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f7d875;
+    }
+
+    .stat-box .label {
+      font-size: 11px;
+      color: #8ea0c0;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .ref-box {
+      background: #111b2b;
+      border-radius: 20px;
+      padding: 14px;
+      margin: 12px 0;
+      border: 1px solid #2f405e;
+    }
+
+    .ref-box .ref-link {
+      display: flex;
+      background: #0b111e;
+      border-radius: 40px;
+      padding: 6px 6px 6px 16px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #314a6a;
+      margin: 8px 0;
+    }
+
+    .ref-box .ref-link span {
+      color: #b0c6e6;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .ref-box .ref-link button {
+      background: #2d405e;
+      border: none;
+      color: #eef3fc;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: default;
+    }
+
+    .ref-commission {
+      display: flex;
+      justify-content: space-between;
+      color: #b0c6e6;
+      font-size: 14px;
+      padding: 4px 0;
+    }
+
+    .ref-commission span:last-child {
+      color: #f7b731;
+      font-weight: 600;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 10px;
+    }
+
+    .product-item {
+      background: #111b2b;
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #2a3a52;
+    }
+
+    .product-item .info h4 {
+      color: #eef3fc;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .product-item .info .tag {
+      color: #8ea0c0;
+      font-size: 12px;
+      background: #1f2a3a;
+      padding: 2px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .product-item .price {
+      color: #f7d875;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-item .price .buy-btn {
+      background: #f7b731;
+      color: #0b0e14;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: default;
+      border: none;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+
+    .chip {
+      background: #1f2a3a;
+      border: 1px solid #31415a;
+      color: #b9c8e0;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: default;
+    }
+
+    .chip.active {
+      background: #f7b731;
+      color: #0b0e14;
+      border-color: #f7b731;
+      font-weight: 600;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #0f1624;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 10px 18px;
+      border-top: 1px solid #2a3a52;
+      border-radius: 30px 30px 0 0;
+      backdrop-filter: blur(6px);
+      background: rgba(15, 22, 36, 0.95);
+    }
+
+    .bottom-nav .nav-item {
+      color: #6f84aa;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: default;
+    }
+
+    .bottom-nav .nav-item i {
+      font-size: 20px;
+    }
+
+    .bottom-nav .nav-item.active {
+      color: #f7b731;
+    }
+
+    .bottom-nav .nav-item.active i {
+      color: #f7b731;
+    }
+
+    .divider {
+      border-top: 1px solid #2a3a52;
+      margin: 18px 0 12px;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .text-gold {
+      color: #f7b731;
+    }
+
+    .text-muted {
+      color: #6f84aa;
+      font-size: 13px;
+    }
+
+    .mt-2 { margin-top: 8px; }
+    .mb-1 { margin-bottom: 6px; }
+
+    /* kho của bạn item */
+    .inventory-item {
+      background: #111b2b;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid #2f405e;
+      margin-top: 10px;
+    }
+
+    .inventory-item .item-title {
+      font-weight: 600;
+      color: #eef3fc;
+    }
+
+    .inventory-item .item-detail {
+      color: #8ea0c0;
+      font-size: 13px;
+      word-break: break-all;
+      margin: 6px 0 2px;
+    }
+
+    .inventory-item .item-meta {
+      color: #5e7296;
+      font-size: 12px;
+    }
+
+    /* voucher giftcode inline */
+    .voucher-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 6px 0;
+    }
+
+    .voucher-row input {
+      flex: 1;
+      background: #0f1624;
+      border: 1px solid #2f405e;
+      border-radius: 40px;
+      padding: 10px 16px;
+      color: #dce6f5;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .voucher-row input::placeholder {
+      color: #5b6e8c;
+    }
+
+    .voucher-row button {
+      background: #2d405e;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 40px;
+      color: #eef3fc;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    /* responsive */
+    @media (max-width: 450px) {
+      .phone-frame { padding: 16px 12px 80px; }
+    }
+  </style>
 </head>
 <body>
-    <h1>🔥 Shop Acc Free Fire 🔥</h1>
-    <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
-        <h3>Acc Vip 1 - Có skin + vàng</h3>
-        <p>Giá: 150.000đ</p>
-        <button>Mua ngay</button>
+  <div class="phone-frame">
+
+    <!-- HEADER -->
+    <div class="shop-header">
+      <h1><i class="fas fa-store-alt" style="margin-right: 6px; color: #f7b731; -webkit-text-fill-color: #f7b731;"></i> SHOP TKHOA</h1>
+      <div class="user-badge"><i class="fas fa-user-circle"></i> Khách</div>
     </div>
-    <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
-        <h3>Acc Thường - Rank Vàng</h3>
-        <p>Giá: 50.000đ</p>
-        <button>Mua ngay</button>
+
+    <div class="mtp-id">
+      <i class="fas fa-tag"></i> MTP · ID: 8574289911
     </div>
-    <p>Liên hệ: <a href="https://zalo.me/your-zalo">Zalo</a></p>
+
+    <!-- NẠP TIỀN TỰ ĐỘNG -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-coins"></i> Nạp Tiền Tự Động 24/7</div>
+      <div style="color:#8ea0c0; font-size:13px; margin-bottom:6px;">Giao dịch được xử lý tự động trong vòng 1 giây.</div>
+      <div class="input-group">
+        <input type="text" placeholder="Nhập số tiền (Tối thiểu 2.000đ)" value="3.000đ">
+        <button>QR</button>
+      </div>
+      <div class="btn-gold"><i class="fas fa-qrcode"></i> TẠO MÃ QR NẠP TIỀN</div>
+    </div>
+
+    <!-- Lịch sử nạp -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-history"></i> Lịch Sử Nạp Của Bạn</div>
+      <div class="history-item">
+        <div><span class="amount">3.000đ</span></div>
+        <div><span class="code">NAP85742899115333</span></div>
+        <div><span class="date">2026-07-29 14:20</span></div>
+      </div>
+    </div>
+
+    <!-- Mã Voucher / Giftcode + Tổng quan -->
+    <div class="card">
+      <div class="voucher-row">
+        <input type="text" placeholder="Mã voucher">
+        <button>Áp Dụng Voucher</button>
+      </div>
+      <div class="voucher-row">
+        <input type="text" placeholder="Mã giftcode">
+        <button>Áp Dụng Giftcode</button>
+      </div>
+
+      <div class="grid-stats">
+        <div class="stat-box"><div class="num">1</div><div class="label">SP ĐÃ MUA</div></div>
+        <div class="stat-box"><div class="num">3.000đ</div><div class="label">TỔNG CHI</div></div>
+        <div class="stat-box"><div class="num">3.000đ</div><div class="label">TỔNG NẠP</div></div>
+      </div>
+    </div>
+
+    <!-- Hệ thống giới thiệu -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-user-plus"></i> Hệ Thống Giới Thiệu (Ref)</div>
+      <div style="color:#b0c6e6; font-size:14px; margin-bottom:8px;">Nhận ngay 5% hoa hồng khi người được bạn mời nạp tiền thành công.</div>
+      <div class="ref-box">
+        <div class="ref-link">
+          <span><i class="fas fa-link" style="color:#f7b731; margin-right:6px;"></i> https://t.me/shoptkhoa_bot?start=8574289911</span>
+          <button><i class="fas fa-copy"></i> Copy Link</button>
+        </div>
+        <div class="ref-commission">
+          <span>Tiền Hoa Hồng Đã Nhận:</span>
+          <span>0đ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kho Của Bạn + sản phẩm mẫu -->
+    <div class="card">
+      <div class="card-title"><i class="fas fa-box-open"></i> Kho Của Bạn (Lịch sử chi tiết)</div>
+      <div class="inventory-item">
+        <div class="item-title"><i class="fas fa-user-secret" style="color:#f7b731; margin-right:6px;"></i> Ac clone lv5 log gg</div>
+        <div class="item-detail">vuhuyenyen84q223kfpxmy@cttnoat.us | Phan9999 | 5/8/26</div>
+        <div class="item-meta">Ngày mua: 2026-07-29 14:21</div>
+      </div>
+    </div>
+
+    <!-- DANH MỤC + SẢN PHẨM (mô phỏng các tab) -->
+    <div class="card" style="padding-bottom: 10px;">
+      <div class="category-chips">
+        <span class="chip active">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+
+      <!-- Sản phẩm mẫu (Aim Lock) -->
+      <div class="product-grid">
+        <div class="product-item">
+          <div class="info"><h4>Aim Lock V1</h4><span class="tag">Sản phẩm kỹ thuật số</span></div>
+          <div class="price">50.000₫ <span class="buy-btn">MUA NGAY</span></div>
+        </div>
+        <div class="product-item">
+          <div class="info"><h4>Aim Lock V2</h4><span class="tag">Sản phẩm kỹ thuật số</span></div>
+          <div class="price">100.000₫ <span class="buy-btn">MUA NGAY</span></div>
+        </div>
+        <div class="product-item">
+          <div class="info"><h4>Aim Lock V3</h4><span class="tag">Sản phẩm kỹ thuật số</span></div>
+          <div class="price">200.000₫ <span class="buy-btn">MUA NGAY</span></div>
+        </div>
+      </div>
+      <div style="color:#5e7296; font-size:12px; text-align:center; margin-top:6px; border-top:1px solid #2a3a52; padding-top:8px;">
+        <i class="fas fa-shield-alt"></i> Adminhi-51580 · Web Service · Render Dashboard
+      </div>
+    </div>
+
+    <!-- thêm 1 card nữa để thể hiện các danh mục khác (Proxy ADR, IOS, Menu, DV, AC CLON) -->
+    <div class="card">
+      <div class="category-chips" style="margin-top:0;">
+        <span class="chip">Aim Lock</span>
+        <span class="chip active">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>Key Proxy ADR 1 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">25.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Key Proxy ADR 7 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">80.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Key Proxy ADR 30 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">170.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <!-- Proxy IOS -->
+    <div class="card">
+      <div class="category-chips">
+        <span class="chip">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip active">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>Key Proxy IOS 1 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">25.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Key Proxy IOS 7 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">80.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Key Proxy IOS 30 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">170.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Key Proxy IOS 60 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">290.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <!-- Menu ADR & IOS + DV + AC CLON (gộp 2 card) -->
+    <div class="card">
+      <div class="category-chips">
+        <span class="chip">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip active">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>Menu ADR 7 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">150.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Menu ADR 30 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">300.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="category-chips">
+        <span class="chip">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip active">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>Menu IOS 1 giờ</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">10.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Menu IOS 7 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">150.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+        <div class="product-item"><div class="info"><h4>Menu IOS 30 ngày</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">250.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="category-chips">
+        <span class="chip">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip active">DV + Xuyên keo</span>
+        <span class="chip">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>DV + Nhìn xuyên keo IOS</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">30.000₫ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="category-chips">
+        <span class="chip">Aim Lock</span>
+        <span class="chip">Proxy ADR</span>
+        <span class="chip">Proxy IOS</span>
+        <span class="chip">Menu ADR</span>
+        <span class="chip">Menu IOS</span>
+        <span class="chip">DV + Xuyên keo</span>
+        <span class="chip active">AC CLON</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-item"><div class="info"><h4>AC CLON LV5</h4><span class="tag">Sản phẩm kỹ thuật số</span></div><div class="price">4.000đ <span class="buy-btn">MUA NGAY</span></div></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bottom-nav">
+      <div class="nav-item"><i class="fas fa-key"></i> Mua Key</div>
+      <div class="nav-item"><i class="fas fa-user-circle"></i> Mua Acc</div>
+      <div class="nav-item active"><i class="fas fa-coins"></i> Nạp Tiền</div>
+      <div class="nav-item"><i class="fas fa-user"></i> Cá Nhân</div>
+    </div>
+
+  </div>
 </body>
-</html>
+                                                                                    </html>
