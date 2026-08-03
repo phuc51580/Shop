@@ -3,43 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaShop</title>
+<title>NovaShop ACC</title>
 
-<link rel="stylesheet" href="style.css">
+<style>
+body{
+margin:0;
+background:#0b1118;
+font-family:Arial;
+color:white;
+}
+
+header{
+background:#121b26;
+padding:15px;
+font-size:25px;
+font-weight:bold;
+color:#26e3dc;
+}
+
+.money{
+padding:10px 15px;
+font-size:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+padding:15px;
+}
+
+.card{
+background:#17222f;
+border-radius:15px;
+padding:15px;
+border:1px solid #233445;
+}
+
+.card h3{
+margin:0;
+}
+
+.price{
+font-size:25px;
+color:#22e6d8;
+font-weight:bold;
+margin:15px 0;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#22d3cc;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+footer{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#121b26;
+display:flex;
+justify-content:space-around;
+padding:12px;
+}
+</style>
+
 </head>
 
 <body>
 
-<header class="top">
-    <h2>🛒 NovaShop</h2>
-    <div>Số dư: <span id="money">0đ</span></div>
+<header>
+🛒 NovaShop ACC
 </header>
 
-<section class="category">
+<div class="money">
+💰 Số dư: <span id="money">100.000đ</span>
+</div>
 
-<button onclick="show('aim')">🎯 Aim Lock</button>
-<button onclick="show('proxyadr')">🔑 Proxy ADR</button>
-<button onclick="show('proxyios')">📱 Proxy IOS</button>
-<button onclick="show('menuadr')">🎮 Menu ADR</button>
-<button onclick="show('menuios')">🍎 Menu IOS</button>
-<button onclick="show('dv')">👁️ DV + Xuyên keo</button>
-<button onclick="show('ac')">🎮 AC CLON</button>
+<div class="grid">
 
-</section>
+<div class="card">
+<h3>🎮 ACC LV5</h3>
+<p>Đăng nhập bằng Facebook</p>
+<div class="price">4.000đ</div>
+<button onclick="buy('ACC LV5',4000)">
+MUA NGAY
+</button>
+</div>
 
-<h2>Sản phẩm</h2>
+<div class="card">
+<h3>🎮 ACC LV20</h3>
+<p>Có nhiều skin</p>
+<div class="price">20.000đ</div>
+<button onclick="buy('ACC LV20',20000)">
+MUA NGAY
+</button>
+</div>
 
-<div id="products"></div>
+<div class="card">
+<h3>👑 ACC VIP</h3>
+<p>Rank cao</p>
+<div class="price">50.000đ</div>
+<button onclick="buy('ACC VIP',50000)">
+MUA NGAY
+</button>
+</div>
 
-<nav class="bottom">
-<button>🏠 Trang chủ</button>
-<button>💳 Nạp tiền</button>
-<button>📦 Kho</button>
-<button>👤 Cá nhân</button>
-</nav>
+</div>
 
-<script src="data.js"></script>
-<script src="script.js"></script>
+<footer>
+🏠 Trang chủ
+💳 Nạp tiền
+📦 Kho
+👤 Cá nhân
+</footer>
+
+<script>
+let money=100000;
+
+function buy(name,price){
+
+if(money<price){
+alert("Không đủ tiền!");
+return;
+}
+
+money-=price;
+
+document.getElementById("money").innerHTML=
+money.toLocaleString()+"đ";
+
+alert("Đã mua "+name);
+}
+</script>
 
 </body>
 </html>
