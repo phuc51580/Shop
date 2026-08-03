@@ -1,147 +1,42 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NovaShop ACC</title>
-
-<style>
-body{
-margin:0;
-background:#0b1118;
-font-family:Arial;
-color:white;
-}
-
-header{
-background:#121b26;
-padding:15px;
-font-size:25px;
-font-weight:bold;
-color:#26e3dc;
-}
-
-.money{
-padding:10px 15px;
-font-size:20px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-padding:15px;
-}
-
-.card{
-background:#17222f;
-border-radius:15px;
-padding:15px;
-border:1px solid #233445;
-}
-
-.card h3{
-margin:0;
-}
-
-.price{
-font-size:25px;
-color:#22e6d8;
-font-weight:bold;
-margin:15px 0;
-}
-
-button{
-width:100%;
-padding:12px;
-border:none;
-border-radius:10px;
-background:#22d3cc;
-font-size:18px;
-font-weight:bold;
-cursor:pointer;
-}
-
-footer{
-position:fixed;
-bottom:0;
-left:0;
-right:0;
-background:#121b26;
-display:flex;
-justify-content:space-around;
-padding:12px;
-}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaShop</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-🛒 NovaShop ACC
+  <h1>🛒 NovaShop</h1>
+  <p>Shop bán ACC</p>
 </header>
 
-<div class="money">
-💰 Số dư: <span id="money">100.000đ</span>
-</div>
+<main>
+  <h2>Sản phẩm</h2>
 
-<div class="grid">
+  <div class="product">
+    <h3>🎮 ACC LV5</h3>
+    <p>Giá: 4.000đ</p>
+    <button>MUA NGAY</button>
+  </div>
 
-<div class="card">
-<h3>🎮 ACC LV5</h3>
-<p>Đăng nhập bằng Facebook</p>
-<div class="price">4.000đ</div>
-<button onclick="buy('ACC LV5',4000)">
-MUA NGAY
-</button>
-</div>
+  <div class="product">
+    <h3>👑 ACC VIP</h3>
+    <p>Giá: 50.000đ</p>
+    <button>MUA NGAY</button>
+  </div>
+</main>
 
-<div class="card">
-<h3>🎮 ACC LV20</h3>
-<p>Có nhiều skin</p>
-<div class="price">20.000đ</div>
-<button onclick="buy('ACC LV20',20000)">
-MUA NGAY
-</button>
-</div>
+<nav>
+  <button>🏠 Trang chủ</button>
+  <button>💳 Nạp tiền</button>
+  <button>📦 Kho</button>
+  <button>👤 Cá nhân</button>
+</nav>
 
-<div class="card">
-<h3>👑 ACC VIP</h3>
-<p>Rank cao</p>
-<div class="price">50.000đ</div>
-<button onclick="buy('ACC VIP',50000)">
-MUA NGAY
-</button>
-</div>
-
-</div>
-
-<footer>
-🏠 Trang chủ
-💳 Nạp tiền
-📦 Kho
-👤 Cá nhân
-</footer>
-
-<script>
-let money=100000;
-
-function buy(name,price){
-
-if(money<price){
-alert("Không đủ tiền!");
-return;
-}
-
-money-=price;
-
-document.getElementById("money").innerHTML=
-money.toLocaleString()+"đ";
-
-alert("Đã mua "+name);
-}
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
