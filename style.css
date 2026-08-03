@@ -62,3 +62,18 @@ nav{
     right:0;
     display:flex;
     justify-content
+.category{
+    display:flex;
+    gap:10px;
+    margin:15px 0;
+    overflow-x:auto;
+}
+
+.category button{
+    background:#182538;
+    color:white;
+    border:1px solid #22d3ee;
+    border-radius:10px;
+    padding:10px 16px;
+    white-space:nowrap;
+}
