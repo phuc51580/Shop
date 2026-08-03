@@ -27,12 +27,29 @@ main{
     padding:15px;
 }
 
+.category{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    margin:15px 0 20px;
+}
+
+.category button{
+    background:#182538;
+    color:#fff;
+    border:1px solid #22d3ee;
+    border-radius:12px;
+    padding:10px 16px;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
 .product{
     background:#182538;
+    border:1px solid #2d425c;
     border-radius:15px;
     padding:15px;
     margin-bottom:15px;
-    border:1px solid #2d425c;
 }
 
 .product h3{
@@ -40,8 +57,10 @@ main{
 }
 
 .product p{
-    color:#9ddcff;
+    color:#22d3ee;
     margin-bottom:15px;
+    font-size:20px;
+    font-weight:bold;
 }
 
 .product button{
@@ -53,27 +72,26 @@ main{
     color:#000;
     font-size:16px;
     font-weight:bold;
+    cursor:pointer;
 }
 
 nav{
     position:fixed;
-    bottom:0;
     left:0;
     right:0;
+    bottom:0;
     display:flex;
-    justify-content
-.category{
-    display:flex;
-    gap:10px;
-    margin:15px 0;
-    overflow-x:auto;
+    justify-content:space-around;
+    align-items:center;
+    background:#121c2f;
+    padding:12px 0;
+    border-top:2px solid #22d3ee;
 }
 
-.category button{
-    background:#182538;
-    color:white;
-    border:1px solid #22d3ee;
-    border-radius:10px;
-    padding:10px 16px;
-    white-space:nowrap;
+nav button{
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
 }
